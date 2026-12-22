@@ -1212,3 +1212,10 @@ h2 {
 .hero .hero-pillar { background: rgba(20, 15, 45, 0.04); color: #6d28d9; border-color: rgba(139, 92, 246, 0.42); }
 .hero .arabic-accent { color: #5b21b6; background: rgba(139, 92, 246, 0.08); }
 .hero .region-kicker { color: #0284c7; }
+
+/* ============ HERO: constelación neural transparente (sin panel oscuro) ============ */
+.brain-stage {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
