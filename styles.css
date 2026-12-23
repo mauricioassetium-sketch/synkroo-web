@@ -1219,3 +1219,28 @@ h2 {
   border-color: transparent;
   box-shadow: none;
 }
+
+/* ===== HERO v2: limpio — texto de un solo color, animación clara ===== */
+.hero-sub {
+  font-size: clamp(17px, 1.9vw, 23px);
+  color: #140f2d;
+  margin-top: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.hero h1 { color: #140f2d; }
+.hero .lead { color: #140f2d; }
+.brain-node {
+  background: rgba(255, 255, 255, 0.92);
+  color: #140f2d;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow: 0 6px 18px rgba(20, 15, 45, 0.12);
+}
+.brain-node svg { stroke: #7c3aed; }
+.brain-node:hover, .brain-node.active { background: rgba(139, 92, 246, 0.14); }
+.brain-node.active svg { stroke: #0ea5e9; }
+.brain-status-bar {
+  background: rgba(255, 255, 255, 0.88);
+  color: #334155;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
