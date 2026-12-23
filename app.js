@@ -112,6 +112,27 @@ function renderSwarm() {
   detailEl.append(topDiv, flow);
 }
 
+const LANG_META = {
+  en: { flag: "🇬🇧", name: "English" },
+  es: { flag: "🇪🇸", name: "Español" },
+  ar: { flag: "🇸🇦", name: "العربية" },
+  ru: { flag: "🇷🇺", name: "Русский" },
+  zh: { flag: "🇨🇳", name: "中文" }
+};
+
+function updateLangUI(lang) {
+  const meta = LANG_META[lang] || LANG_META.en;
+  const flagEl = document.getElementById("langFlag");
+  const nameEl = document.getElementById("langName");
+  if (flagEl) flagEl.textContent = meta.flag;
+  if (nameEl) nameEl.textContent = meta.name;
+  document.querySelectorAll(".lang-option").forEach(opt => {
+    const active = opt.getAttribute("data-lang") === lang;
+    opt.classList.toggle("active", active);
+    opt.setAttribute("aria-selected", active ? "true" : "false");
+  });
+}
+
 function setLanguage(lang) {
   const safeLang = SUPPORTED_LANGS.has(lang) ? lang : "en";
   currentLang = safeLang;
@@ -125,8 +146,7 @@ function setLanguage(lang) {
       el.textContent = dict[key];
     }
   });
-  const sel = document.getElementById("langSelect");
-  if (sel && sel.value !== safeLang) sel.value = safeLang;
+  updateLangUI(safeLang);
   renderSwarm();
   updateBrainNode(activeBrainNode);
   updateProcNode(activeProcNode);
@@ -238,9 +258,27 @@ function initRevealObserver() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const langSelect = document.getElementById("langSelect");
-  if (langSelect) {
-    langSelect.addEventListener("change", (e) => setLanguage(e.target.value));
+  const langDropdown = document.getElementById("langDropdown");
+  const langToggle = document.getElementById("langToggle");
+  if (langDropdown && langToggle) {
+    langToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = langDropdown.classList.toggle("open");
+      langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    langDropdown.querySelectorAll(".lang-option").forEach(opt => {
+      opt.addEventListener("click", () => {
+        setLanguage(opt.getAttribute("data-lang"));
+        langDropdown.classList.remove("open");
+        langToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!langDropdown.contains(e.target)) langDropdown.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") langDropdown.classList.remove("open");
+    });
   }
 
   const backBtn = document.getElementById("backToTopBtn");
