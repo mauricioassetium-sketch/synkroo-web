@@ -1247,7 +1247,6 @@ h2 {
 
 /* ===== HERO: texto árabe (esquina inferior derecha) ===== */
 .hero-arabic {
-  direction: rtl;
   text-align: right;
   font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
   font-size: 15px;
