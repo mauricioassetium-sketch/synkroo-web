@@ -1244,3 +1244,16 @@ h2 {
   color: #334155;
   border: 1px solid rgba(139, 92, 246, 0.3);
 }
+
+/* ===== HERO: texto árabe (esquina inferior derecha) ===== */
+.hero-arabic {
+  direction: rtl;
+  text-align: right;
+  font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #140f2d;
+  margin-top: 34px;
+  max-width: 520px;
+  margin-left: auto;
+}
