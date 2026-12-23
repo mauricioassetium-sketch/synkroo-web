@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* Hardened Form Submission: Honeypot + Email Validation + Rate-Limit Cooldown */
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const hp = document.getElementById("hpField");
       if (hp && hp.value.trim() !== "") return;
@@ -317,6 +317,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       lastSubmitTs = now;
+      try {
+        await fetch("https://mybudda.shop/synkroo/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name, email: email, company: comp, website: hp ? hp.value : "" })
+        });
+      } catch (_) {}
       form.style.display = "none";
       success.style.display = "block";
     });
